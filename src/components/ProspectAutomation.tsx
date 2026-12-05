@@ -19,7 +19,7 @@ export function ProspectAutomation() {
   }, []);
   async function submit() {
     const result = automationSchema.safeParse({ enabled, daily_limit: limit, uf });
-    if (!result.success) { setMessage("Informe quantidade de 1 a 100 e uma UF com duas letras, ou deixe a UF vazia."); return; }
+    if (!result.success) { setMessage("Informe quantidade de 1 a 1000 e uma UF com duas letras, ou deixe a UF vazia."); return; }
     setBusy(true); setMessage("");
     try {
       await save({ data: result.data }); setRecord(await get());
@@ -34,7 +34,7 @@ export function ProspectAutomation() {
       <label className="flex items-center gap-2 text-sm" htmlFor="automation-enabled">{enabled ? "Ativado" : "Pausado"}<Switch id="automation-enabled" checked={enabled} onCheckedChange={setEnabled} disabled={busy} /></label>
     </div>
     <div className="flex flex-wrap items-end gap-5">
-      <label className="space-y-1 text-sm" htmlFor="automation-limit"><span className="block text-muted-foreground">Quantidade por dia</span><Input id="automation-limit" type="number" min={1} max={100} value={limit} onChange={(e) => setLimit(Number(e.target.value))} className="w-32" /></label>
+      <label className="space-y-1 text-sm" htmlFor="automation-limit"><span className="block text-muted-foreground">Quantidade por dia (máx. 1000)</span><Input id="automation-limit" type="number" min={1} max={1000} value={limit} onChange={(e) => setLimit(Number(e.target.value))} className="w-32" /></label>
       <label className="space-y-1 text-sm" htmlFor="automation-uf"><span className="block text-muted-foreground">Estado (opcional)</span><Input id="automation-uf" value={uf} maxLength={2} placeholder="Todas as UFs" onChange={(e) => setUf(e.target.value.toUpperCase())} className="w-40" /></label>
       <div className="text-sm"><p className="text-muted-foreground">Horário diário · Brasília</p><p className="py-2 font-semibold">09:17</p></div>
       <Button disabled={busy} onClick={() => void submit()}><Save />{busy ? "Salvando…" : "Salvar programação"}</Button>

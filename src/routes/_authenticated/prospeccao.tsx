@@ -64,7 +64,7 @@ function Page() {
         <TabsContent value="manual"><section className="space-y-3 py-4">
         <h2 className="font-semibold">2. Enviar lote</h2>
         <div className="flex flex-wrap items-end gap-3">
-          <div><p className="text-xs text-muted-foreground">Quantidade (máx. 100)</p><Input type="number" min={1} max={100} value={limit} onChange={(e) => setLimit(Math.max(1, Math.min(100, Number(e.target.value) || 1)))} className="w-28" /></div>
+          <div><p className="text-xs text-muted-foreground">Quantidade (máx. 1000)</p><Input type="number" min={1} max={1000} value={limit} onChange={(e) => setLimit(Math.max(1, Math.min(1000, Number(e.target.value) || 1)))} className="w-28" /></div>
           <div><p className="text-xs text-muted-foreground">Estado (opcional)</p><Input value={uf} maxLength={2} placeholder="SP" onChange={(e) => setUf(e.target.value.toUpperCase())} className="w-20" /></div>
           <Button disabled={busy || !c?.["pendente"]} onClick={() => run(async () => { const r = await send({ data: { limit, ...(uf ? { uf } : {}) } }); return `Enviados: ${r.sent}. Falhas: ${r.failed}.${r.lastError ? " Último erro: " + r.lastError : ""}`; })}><Send />{busy ? "Enviando…" : "Enviar agora"}</Button>
         </div>

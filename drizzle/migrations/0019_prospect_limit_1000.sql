@@ -1,0 +1,2 @@
+ALTER TABLE public.prospect_automation DROP CONSTRAINT prospect_automation_daily_limit_check;
+ALTER TABLE public.prospect_automation ADD CONSTRAINT prospect_automation_daily_limit_check CHECK (daily_limit BETWEEN 1 AND 1000);

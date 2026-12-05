@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Aumentar limite diário e por lote para 1000 contatos; quatro testes passaram e a tela salvou 1000 após recarregar, com valor anterior restaurado e sem disparar e-mails
+
 - [x] Restrict direct router destinations with master approval; validated approval/revocation in the master UI and 11 tests; closed only the selected finding
 - [x] Revoke subscriber portal sessions after credentials or status change; validated handler flow and portal sign-in rejection
 

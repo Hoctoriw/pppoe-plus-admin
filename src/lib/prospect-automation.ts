@@ -1,8 +1,15 @@
 import { z } from "zod";
 
+export const prospectQuantitySchema = z.number().int().min(1).max(1000);
+
+export const prospectBatchSchema = z.object({
+  limit: prospectQuantitySchema,
+  uf: z.string().regex(/^[A-Z]{2}$/).optional(),
+});
+
 export const automationSchema = z.object({
   enabled: z.boolean(),
-  daily_limit: z.number().int().min(1).max(100),
+  daily_limit: prospectQuantitySchema,
   uf: z.string().trim().toUpperCase().regex(/^$|^[A-Z]{2}$/),
 });
 

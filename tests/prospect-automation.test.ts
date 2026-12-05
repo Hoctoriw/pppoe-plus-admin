@@ -1,9 +1,14 @@
 import { test, expect } from "bun:test";
-import { automationSchema, nextProspectRun } from "../src/lib/prospect-automation";
+import { automationSchema, nextProspectRun, prospectBatchSchema } from "../src/lib/prospect-automation";
 
-test("daily automatic prospecting accepts 1–100 contacts and rejects out-of-range quantities", () => {
-  for (const daily_limit of [1, 50, 100]) expect(automationSchema.safeParse({ enabled: false, daily_limit, uf: "" }).success).toBe(true);
-  for (const daily_limit of [0, 101, 1.5]) expect(automationSchema.safeParse({ enabled: true, daily_limit, uf: "" }).success).toBe(false);
+test("daily automatic prospecting accepts up to 1000 contacts and rejects out-of-range quantities", () => {
+  for (const daily_limit of [1, 50, 100, 101, 1000]) expect(automationSchema.safeParse({ enabled: false, daily_limit, uf: "" }).success).toBe(true);
+  for (const daily_limit of [0, 1001, 1.5]) expect(automationSchema.safeParse({ enabled: true, daily_limit, uf: "" }).success).toBe(false);
+});
+
+test("manual prospect batches accept up to 1000 contacts and reject invalid quantities", () => {
+  for (const limit of [1, 100, 101, 1000]) expect(prospectBatchSchema.safeParse({ limit }).success).toBe(true);
+  for (const limit of [0, 1001, 1.5]) expect(prospectBatchSchema.safeParse({ limit }).success).toBe(false);
 });
 
 test("next run is 09:17 Brasília and never repeats a completed day", () => {

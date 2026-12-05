@@ -22,6 +22,7 @@ export type Database = {
           trial_days: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           default_map_layer?: string
           id?: number
@@ -46,6 +47,7 @@ export type Database = {
           owner_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -81,6 +83,7 @@ export type Database = {
           updated_at: string
           wallet: string | null
         }
+        ComputedFields: never
         Insert: {
           account_digit?: string | null
           account_number?: string | null
@@ -129,6 +132,7 @@ export type Database = {
           poll_secret: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -165,6 +169,7 @@ export type Database = {
           serial_number: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -245,6 +250,7 @@ export type Database = {
           technology: Database["public"]["Enums"]["access_technology"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acct_input_bytes?: number
           acct_output_bytes?: number
@@ -358,6 +364,7 @@ export type Database = {
           status: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
@@ -382,7 +389,7 @@ export type Database = {
       }
       ftth_nodes: {
         Row: {
-          cable_anchors: Json
+          cable_anchors: NonNullable<Json>
           cable_fiber_number: number
           cable_fibers: number | null
           cable_length_m: number | null
@@ -410,8 +417,9 @@ export type Database = {
           tx_power_dbm: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          cable_anchors?: Json
+          cable_anchors?: NonNullable<Json>
           cable_fiber_number?: number
           cable_fibers?: number | null
           cable_length_m?: number | null
@@ -440,7 +448,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          cable_anchors?: Json
+          cable_anchors?: NonNullable<Json>
           cable_fiber_number?: number
           cable_fibers?: number | null
           cable_length_m?: number | null
@@ -500,6 +508,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           bank_account_id?: string | null
@@ -575,6 +584,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -626,6 +636,7 @@ export type Database = {
           price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -658,6 +669,7 @@ export type Database = {
           provider: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           api_key?: string | null
@@ -687,6 +699,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at: string
@@ -720,6 +733,7 @@ export type Database = {
           updated_at: string
           vendor: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           host: string
@@ -762,6 +776,7 @@ export type Database = {
           poll_hash: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -793,6 +808,7 @@ export type Database = {
           owner_id: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           last_used_at?: string | null
@@ -821,6 +837,7 @@ export type Database = {
           updated_at: string
           upload_mbps: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -859,6 +876,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           avatar_url?: string | null
@@ -891,6 +909,7 @@ export type Database = {
           last_sent: number
           uf: string
         }
+        ComputedFields: never
         Insert: {
           daily_limit?: number
           enabled?: boolean
@@ -928,6 +947,7 @@ export type Database = {
           status: string
           uf: string
         }
+        ComputedFields: never
         Insert: {
           city?: string
           claimed_at?: string | null
@@ -967,6 +987,7 @@ export type Database = {
           uptime: string | null
           version: string | null
         }
+        ComputedFields: never
         Insert: {
           hostname: string
           id?: string
@@ -1004,6 +1025,7 @@ export type Database = {
           poll_hash: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1040,6 +1062,7 @@ export type Database = {
           router_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           body?: Json | null
           created_at?: string
@@ -1076,6 +1099,7 @@ export type Database = {
           owner_id: string
           router_id: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string
           approved_by: string
@@ -1123,6 +1147,7 @@ export type Database = {
           username: string
           via_agent: boolean
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           base_url: string
@@ -1184,6 +1209,7 @@ export type Database = {
           status: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -1231,6 +1257,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           can_export_network?: boolean
           created_at?: string
@@ -1254,9 +1281,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_export_users: { Args: never; Returns: string[] }
+      admin_export_users: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       admin_list_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active: boolean
           created_at: string
@@ -1266,10 +1296,10 @@ export type Database = {
           roles: string[]
         }[]
       }
-      can_export_network: { Args: never; Returns: boolean }
-      can_manage_network: { Args: never; Returns: boolean }
+      can_export_network: { Args: Record<PropertyKey, never>; Returns: boolean }
+      can_manage_network: { Args: Record<PropertyKey, never>; Returns: boolean }
       claim_prospect_automation: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           daily_limit: number
           enabled: boolean
@@ -1299,7 +1329,7 @@ export type Database = {
         Args: { _owner_id: string; _user_id: string }
         Returns: boolean
       }
-      my_license: { Args: never; Returns: Json }
+      my_license: { Args: Record<PropertyKey, never>; Returns: Json }
       new_trial_expires_at: { Args: { _started_at: string }; Returns: string }
       set_default_map_layer: { Args: { _layer: string }; Returns: undefined }
       set_support_email: { Args: { _email: string }; Returns: undefined }

@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { automationSchema } from "@/lib/prospect-automation";
+import { automationSchema, prospectBatchSchema } from "@/lib/prospect-automation";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 async function assertAdmin(ctx: { supabase: any; userId: string }) {
@@ -46,7 +46,7 @@ export const prospectStats = createServerFn({ method: "GET" })
 
 export const sendProspectBatch = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ limit: z.number().int().min(1).max(100), uf: z.string().regex(/^[A-Z]{2}$/).optional() }).parse(d))
+  .inputValidator((d: unknown) => prospectBatchSchema.parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
     const { deliverProspects } = await import("@/lib/prospect-delivery.server");

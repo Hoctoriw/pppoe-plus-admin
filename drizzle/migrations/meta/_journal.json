@@ -134,6 +134,13 @@
       "when": 1795572433326,
       "tag": "0018_plans_license_invoice_customer_owner",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796494794501,
+      "tag": "0019_prospect_limit_1000",
+      "breakpoints": true
     }
   ]
 }
