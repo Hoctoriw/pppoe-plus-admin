@@ -1,7 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { unsubscribeLinks, unsubscribeToken } from "@/lib/prospect-unsubscribe.server";
 
-function html(company: string) {
+function html(company: string, unsubscribeUrl: string) {
   const c = company ? ` da <b>${company.replace(/[<>&"]/g, "")}</b>` : "";
   return `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1f2937;line-height:1.6;max-width:560px">
 <p>Olá, tudo bem?</p>
@@ -11,12 +12,14 @@ function html(company: string) {
 <p><a href="https://rede.syncrontelecom.com" style="background:#2563eb;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;display:inline-block">Testar grátis por 30 dias</a></p>
 <p>Qualquer dúvida é só responder este e-mail.</p>
 <p>Abraço,<br>Phelip Santos<br>Syncron ISP</p>
-<p style="font-size:12px;color:#6b7280">Se não quiser receber mais mensagens, responda com "SAIR".</p></div>`;
+<p style="font-size:12px;color:#6b7280">Se não quiser receber mais mensagens, <a href="${unsubscribeUrl}" style="color:#6b7280">clique aqui para sair da lista</a> ou responda com "SAIR".</p></div>`;
 }
 
 export async function deliverProspects(db: SupabaseClient<Database>, options: { limit: number; uf?: string }) {
   const key = process.env["BREVO_API_KEY"];
   if (!key) throw new Error("Chave do Brevo não configurada.");
+  const unsubSecret = process.env["PROSPECT_UNSUBSCRIBE_SECRET"];
+  if (!unsubSecret) throw new Error("Link de descadastro não configurado.");
   let query = db.from("prospects").select("id,email,company").eq("status", "pendente").is("claimed_at", null).order("created_at").limit(options.limit);
   if (options.uf) query = query.eq("uf", options.uf);
   const { data: list, error } = await query;
@@ -29,13 +32,15 @@ export async function deliverProspects(db: SupabaseClient<Database>, options: { 
       if (claimError) throw new Error(claimError.message);
       if (!claim) return;
       try {
+        const links = unsubscribeLinks(unsubscribeToken(unsubSecret, p.email));
         const res = await fetch("https://api.brevo.com/v3/smtp/email", {
           method: "POST", signal: AbortSignal.timeout(15000),
           headers: { "api-key": key, "Content-Type": "application/json", accept: "application/json" },
           body: JSON.stringify({
             sender: { name: "Syncron ISP", email: "contato@syncrontelecom.com" },
             replyTo: { email: "contato@syncrontelecom.com", name: "Phelip Santos" },
-            to: [{ email: p.email }], subject: "Conheça o Syncron ISP: sua rede FTTH no mapa e 30 dias grátis", htmlContent: html(p.company),
+            to: [{ email: p.email }], subject: "Conheça o Syncron ISP: sua rede FTTH no mapa e 30 dias grátis", htmlContent: html(p.company, links.page),
+            headers: { "List-Unsubscribe": `<${links.oneClick}>, <mailto:contato@syncrontelecom.com?subject=SAIR>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
           }),
         });
         if (res.ok) {

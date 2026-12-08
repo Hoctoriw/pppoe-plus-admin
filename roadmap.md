@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Descadastro automático por link nos e-mails de prospecção (respostas "SAIR" por texto ainda manuais)
+
 - [x] Aumentar limite diário e por lote para 1000 contatos; quatro testes passaram e a tela salvou 1000 após recarregar, com valor anterior restaurado e sem disparar e-mails
 
 - [x] Restrict direct router destinations with master approval; validated approval/revocation in the master UI and 11 tests; closed only the selected finding

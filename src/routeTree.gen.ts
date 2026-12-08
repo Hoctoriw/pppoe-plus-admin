@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BloqueadoRouteImport } from './routes/bloqueado'
 import { Route as CentralRouteImport } from './routes/central'
+import { Route as DescadastrarRouteImport } from './routes/descadastrar'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedBackupRouteImport } from './routes/_authenticated/backup'
 import { Route as AuthenticatedClientesRouteImport } from './routes/_authenticated/clientes'
@@ -34,6 +35,7 @@ import { Route as AuthenticatedSuporteRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedUsuariosRouteImport } from './routes/_authenticated/usuarios'
 import { Route as AuthenticatedVelocidadeRouteImport } from './routes/_authenticated/velocidade'
 import { Route as ApiPublicSpeedtestRouteImport } from './routes/api/public/speedtest'
+import { Route as ApiPublicUnsubscribeRouteImport } from './routes/api/public/unsubscribe'
 import { Route as ApiPublicHooksDailyBackupRouteImport } from './routes/api/public/hooks/daily-backup'
 import { Route as ApiPublicHooksProspectDailyRouteImport } from './routes/api/public/hooks/prospect-daily'
 import { Route as ApiPublicHooksSyncMikrotikRouteImport } from './routes/api/public/hooks/sync-mikrotik'
@@ -64,6 +66,11 @@ const BloqueadoRoute = BloqueadoRouteImport.update({
 const CentralRoute = CentralRouteImport.update({
   id: '/central',
   path: '/central',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DescadastrarRoute = DescadastrarRouteImport.update({
+  id: '/descadastrar',
+  path: '/descadastrar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -167,6 +174,11 @@ const ApiPublicSpeedtestRoute = ApiPublicSpeedtestRouteImport.update({
   path: '/api/public/speedtest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicUnsubscribeRoute = ApiPublicUnsubscribeRouteImport.update({
+  id: '/api/public/unsubscribe',
+  path: '/api/public/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicHooksDailyBackupRoute =
   ApiPublicHooksDailyBackupRouteImport.update({
     id: '/api/public/hooks/daily-backup',
@@ -213,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/bloqueado': typeof BloqueadoRoute
   '/central': typeof CentralRoute
+  '/descadastrar': typeof DescadastrarRoute
   '/reset-password': typeof ResetPasswordRoute
   '/backup': typeof AuthenticatedBackupRoute
   '/clientes': typeof AuthenticatedClientesRoute
@@ -233,6 +246,7 @@ export interface FileRoutesByFullPath {
   '/usuarios': typeof AuthenticatedUsuariosRoute
   '/velocidade': typeof AuthenticatedVelocidadeRoute
   '/api/public/speedtest': typeof ApiPublicSpeedtestRoute
+  '/api/public/unsubscribe': typeof ApiPublicUnsubscribeRoute
   '/api/public/hooks/daily-backup': typeof ApiPublicHooksDailyBackupRoute
   '/api/public/hooks/prospect-daily': typeof ApiPublicHooksProspectDailyRoute
   '/api/public/hooks/sync-mikrotik': typeof ApiPublicHooksSyncMikrotikRoute
@@ -246,6 +260,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/bloqueado': typeof BloqueadoRoute
   '/central': typeof CentralRoute
+  '/descadastrar': typeof DescadastrarRoute
   '/reset-password': typeof ResetPasswordRoute
   '/backup': typeof AuthenticatedBackupRoute
   '/clientes': typeof AuthenticatedClientesRoute
@@ -266,6 +281,7 @@ export interface FileRoutesByTo {
   '/usuarios': typeof AuthenticatedUsuariosRoute
   '/velocidade': typeof AuthenticatedVelocidadeRoute
   '/api/public/speedtest': typeof ApiPublicSpeedtestRoute
+  '/api/public/unsubscribe': typeof ApiPublicUnsubscribeRoute
   '/api/public/hooks/daily-backup': typeof ApiPublicHooksDailyBackupRoute
   '/api/public/hooks/prospect-daily': typeof ApiPublicHooksProspectDailyRoute
   '/api/public/hooks/sync-mikrotik': typeof ApiPublicHooksSyncMikrotikRoute
@@ -281,6 +297,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/bloqueado': typeof BloqueadoRoute
   '/central': typeof CentralRoute
+  '/descadastrar': typeof DescadastrarRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/backup': typeof AuthenticatedBackupRoute
   '/_authenticated/clientes': typeof AuthenticatedClientesRoute
@@ -301,6 +318,7 @@ export interface FileRoutesById {
   '/_authenticated/usuarios': typeof AuthenticatedUsuariosRoute
   '/_authenticated/velocidade': typeof AuthenticatedVelocidadeRoute
   '/api/public/speedtest': typeof ApiPublicSpeedtestRoute
+  '/api/public/unsubscribe': typeof ApiPublicUnsubscribeRoute
   '/api/public/hooks/daily-backup': typeof ApiPublicHooksDailyBackupRoute
   '/api/public/hooks/prospect-daily': typeof ApiPublicHooksProspectDailyRoute
   '/api/public/hooks/sync-mikrotik': typeof ApiPublicHooksSyncMikrotikRoute
@@ -316,6 +334,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bloqueado'
     | '/central'
+    | '/descadastrar'
     | '/reset-password'
     | '/backup'
     | '/clientes'
@@ -336,6 +355,7 @@ export interface FileRouteTypes {
     | '/usuarios'
     | '/velocidade'
     | '/api/public/speedtest'
+    | '/api/public/unsubscribe'
     | '/api/public/hooks/daily-backup'
     | '/api/public/hooks/prospect-daily'
     | '/api/public/hooks/sync-mikrotik'
@@ -349,6 +369,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bloqueado'
     | '/central'
+    | '/descadastrar'
     | '/reset-password'
     | '/backup'
     | '/clientes'
@@ -369,6 +390,7 @@ export interface FileRouteTypes {
     | '/usuarios'
     | '/velocidade'
     | '/api/public/speedtest'
+    | '/api/public/unsubscribe'
     | '/api/public/hooks/daily-backup'
     | '/api/public/hooks/prospect-daily'
     | '/api/public/hooks/sync-mikrotik'
@@ -383,6 +405,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/bloqueado'
     | '/central'
+    | '/descadastrar'
     | '/reset-password'
     | '/_authenticated/backup'
     | '/_authenticated/clientes'
@@ -403,6 +426,7 @@ export interface FileRouteTypes {
     | '/_authenticated/usuarios'
     | '/_authenticated/velocidade'
     | '/api/public/speedtest'
+    | '/api/public/unsubscribe'
     | '/api/public/hooks/daily-backup'
     | '/api/public/hooks/prospect-daily'
     | '/api/public/hooks/sync-mikrotik'
@@ -418,8 +442,10 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BloqueadoRoute: typeof BloqueadoRoute
   CentralRoute: typeof CentralRoute
+  DescadastrarRoute: typeof DescadastrarRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicSpeedtestRoute: typeof ApiPublicSpeedtestRoute
+  ApiPublicUnsubscribeRoute: typeof ApiPublicUnsubscribeRoute
   ApiPublicHooksDailyBackupRoute: typeof ApiPublicHooksDailyBackupRoute
   ApiPublicHooksProspectDailyRoute: typeof ApiPublicHooksProspectDailyRoute
   ApiPublicHooksSyncMikrotikRoute: typeof ApiPublicHooksSyncMikrotikRoute
@@ -464,6 +490,13 @@ declare module '@tanstack/react-router' {
       path: '/central'
       fullPath: '/central'
       preLoaderRoute: typeof CentralRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/descadastrar': {
+      id: '/descadastrar'
+      path: '/descadastrar'
+      fullPath: '/descadastrar'
+      preLoaderRoute: typeof DescadastrarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -606,6 +639,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSpeedtestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/unsubscribe': {
+      id: '/api/public/unsubscribe'
+      path: '/api/public/unsubscribe'
+      fullPath: '/api/public/unsubscribe'
+      preLoaderRoute: typeof ApiPublicUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/daily-backup': {
       id: '/api/public/hooks/daily-backup'
       path: '/api/public/hooks/daily-backup'
@@ -709,8 +749,10 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BloqueadoRoute: BloqueadoRoute,
   CentralRoute: CentralRoute,
+  DescadastrarRoute: DescadastrarRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicSpeedtestRoute: ApiPublicSpeedtestRoute,
+  ApiPublicUnsubscribeRoute: ApiPublicUnsubscribeRoute,
   ApiPublicHooksDailyBackupRoute: ApiPublicHooksDailyBackupRoute,
   ApiPublicHooksProspectDailyRoute: ApiPublicHooksProspectDailyRoute,
   ApiPublicHooksSyncMikrotikRoute: ApiPublicHooksSyncMikrotikRoute,
